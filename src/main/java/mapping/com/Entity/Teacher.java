@@ -17,13 +17,31 @@ public class Teacher {
 	private int id;
 	private String name;
 	private String subject;
-	
 	@ManyToMany
-	@JoinTable(name="Teacher_Student",joinColumns = @JoinColumn(name="Teacher_Id"),inverseJoinColumns = @JoinColumn(name="Student_Id"))
-	private List <Student> student;
+	@JoinTable(
+	    name = "Teacher_Student",
+	    joinColumns = @JoinColumn(name = "Teacher_Id"),
+	    inverseJoinColumns = @JoinColumn(name = "Student_Id")
+	)
+	private List<Student> student;
+
+
+	@ManyToMany
+	@JoinTable(
+	    name = "Teacher_Course",
+	    joinColumns = @JoinColumn(name = "Teacher_Id"),
+	    inverseJoinColumns = @JoinColumn(name = "Course_Id")
+	)
+	private List<Course> courses;
 	
 	
 	
+	public List<Course> getCourses() {
+		return courses;
+	}
+	public void setCourses(List<Course> courses) {
+		this.courses = courses;
+	}
 	public List<Student> getStudent() {
 		return student;
 	}
