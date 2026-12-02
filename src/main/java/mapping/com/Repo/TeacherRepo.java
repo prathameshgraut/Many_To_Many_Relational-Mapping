@@ -11,7 +11,10 @@ import mapping.com.Entity.Teacher;
 @Repository
 public interface TeacherRepo extends JpaRepository<Teacher, Integer>{
 	
-	@Query(value = "SELECT * FROM Teacher_Student",nativeQuery =true)
+	@Query(value = "SELECT * FROM Teacher_Student",nativeQuery = true)
 	List<Object[]> getAlltId_sId();
-
+	
+	
+	@Query(value = "SELECT * FROM Teacher_Course",nativeQuery = true)
+	List<Object[]> getAlltId_c_id();
 }

@@ -15,9 +15,9 @@ public class SchoolController {
 	@Autowired
 	SchoolService schoolService;
 	
-	@GetMapping("addSchool/{tId}/{sId}")
-	public ResponseEntity<Object> addSchool(@PathVariable int tId, @PathVariable int sId){
-		schoolService.saveSchool(tId, sId);
+	@GetMapping("addSchool/{tId}/{sId}/{cId}")
+	public ResponseEntity<Object> addSchool(@PathVariable int tId, @PathVariable int sId, @PathVariable int cId){
+		schoolService.saveSchool(tId, sId, cId);
 		return new ResponseEntity<Object>("Saved School t_Id With s_Id",HttpStatus.ACCEPTED);
 	}
 	
@@ -25,6 +25,11 @@ public class SchoolController {
 	@GetMapping("getAll")
 	ResponseEntity<Object> getAll(){
 		return new ResponseEntity<Object>(schoolService.getAllRecord(),HttpStatus.OK);
+	}
+	
+	@GetMapping("getAlltId_cId")
+	ResponseEntity<Object> getAlltId_cId(){
+		return new ResponseEntity<Object>(schoolService.getAllt_idc_id(),HttpStatus.OK);
 	}
 
 }
